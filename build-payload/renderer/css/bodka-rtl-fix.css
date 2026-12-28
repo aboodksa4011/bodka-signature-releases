@@ -1,0 +1,550 @@
+/* Keep PS5-GameLauncher's sliding geometry intact in Arabic RTL while keeping text crisp & Arabic */
+html[lang="ar"] body {
+  font-family: "Segoe UI Variable Display", "Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif;
+}
+html[lang="ar"] #views,
+html[lang="ar"] .home-view,
+html[lang="ar"] .qm,
+html[lang="ar"] .welcome .ws-row {
+  direction: ltr;
+}
+html[lang="ar"] .ws-title,
+html[lang="ar"] .ws-sub,
+html[lang="ar"] .ws-name,
+html[lang="ar"] .set-root,
+html[lang="ar"] .set-page,
+html[lang="ar"] .home-info,
+html[lang="ar"] .explore-view,
+html[lang="ar"] .qm-card,
+html[lang="ar"] .dialog,
+html[lang="ar"] .toast {
+  direction: rtl;
+}
+html[lang="ar"] .tb-tab,
+html[lang="ar"] .ws-title,
+html[lang="ar"] .set-root-title,
+html[lang="ar"] .set-title {
+  letter-spacing: 0 !important;
+}
+html[lang="ar"] .home-logo-img {
+  max-width: 44rem;
+  max-height: 18rem;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 30px rgba(0, 0, 0, 0.55));
+}
+
+/* Native PS5 Toast RTL alignment & authentic Update / Trophy / Rating / Service medallions */
+html[lang="ar"] .toast .toast-icon {
+  margin: 2.4rem 0 2.4rem 2rem;
+}
+html[lang="ar"] .toast.one .toast-icon {
+  margin-top: 1.6rem;
+  margin-bottom: 1.6rem;
+}
+html[lang="ar"] .toast.interactive .toast-text {
+  margin-right: 0;
+  margin-left: 1.8rem;
+}
+html[lang="ar"] .toast-ps {
+  margin: 3.2rem auto 0 0.2rem;
+}
+
+.toast-badge {
+  display: inline-block;
+  margin-inline-start: 1rem;
+  padding: 0.15rem 0.9rem;
+  border-radius: 999px;
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 2.4rem;
+  vertical-align: middle;
+  letter-spacing: 0;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+.toast[data-tone] .toast-icon.ti-glyph {
+  border-radius: 1.6rem;
+  color: #fff;
+}
+
+/* PlayStation 5 System Update toast */
+.toast[data-tone="update"] {
+  box-shadow: 0 1.2rem 3.8rem rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(64, 156, 255, 0.35);
+}
+.toast[data-tone="update"] .toast-icon.ti-glyph {
+  background: linear-gradient(145deg, #0070d1 0%, #00a2ff 100%);
+  box-shadow: 0 0.6rem 2rem rgba(0, 112, 209, 0.45);
+}
+.toast[data-tone="update"] .toast-badge {
+  background: rgba(0, 140, 255, 0.28);
+  color: #b7e1ff;
+}
+
+/* PlayStation 5 Platinum Trophy toast */
+.toast[data-tone="trophy-platinum"] {
+  box-shadow: 0 1.2rem 4rem rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(168, 212, 255, 0.42);
+}
+.toast[data-tone="trophy-platinum"] .toast-icon.ti-glyph {
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #f5fbff 0%, #9acbff 42%, #2d62a3 100%);
+  color: #0b1c33;
+  box-shadow: 0 0 2.2rem rgba(130, 198, 255, 0.55);
+}
+.toast[data-tone="trophy-platinum"] .toast-badge {
+  background: linear-gradient(90deg, rgba(160, 210, 255, 0.3), rgba(255, 255, 255, 0.18));
+  color: #e4f3ff;
+}
+
+/* PlayStation 5 Gold Trophy toast */
+.toast[data-tone="trophy-gold"] {
+  box-shadow: 0 1.2rem 4rem rgba(0, 0, 0, 0.48), inset 0 0 0 1px rgba(255, 204, 77, 0.38);
+}
+.toast[data-tone="trophy-gold"] .toast-icon.ti-glyph {
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #fff2b2 0%, #f5b727 45%, #8f5c00 100%);
+  color: #241600;
+  box-shadow: 0 0 2rem rgba(245, 183, 39, 0.45);
+}
+.toast[data-tone="trophy-gold"] .toast-badge {
+  background: rgba(245, 183, 39, 0.24);
+  color: #ffe28a;
+}
+
+/* PlayStation 5 Silver Trophy toast */
+.toast[data-tone="trophy-silver"] {
+  box-shadow: 0 1.2rem 4rem rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(210, 220, 232, 0.32);
+}
+.toast[data-tone="trophy-silver"] .toast-icon.ti-glyph {
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #ffffff 0%, #b8c4d4 48%, #525d6d 100%);
+  color: #161c24;
+  box-shadow: 0 0 1.6rem rgba(200, 212, 226, 0.32);
+}
+
+/* Rating toast */
+.toast[data-tone="rating"] {
+  box-shadow: 0 1.2rem 3.8rem rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 210, 95, 0.28);
+}
+.toast[data-tone="rating"] .toast-icon.ti-glyph {
+  border-radius: 50%;
+  background: linear-gradient(145deg, #d48a15 0%, #f5c242 100%);
+  color: #1e1300;
+}
+
+/* Live Services Connected toast */
+.toast[data-tone="service"] {
+  box-shadow: 0 1.2rem 3.8rem rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(56, 214, 145, 0.3);
+}
+.toast[data-tone="service"] .toast-icon.ti-glyph {
+  border-radius: 50%;
+  background: linear-gradient(145deg, #0b5d8f 0%, #1ea87a 100%);
+  box-shadow: 0 0 1.8rem rgba(30, 168, 122, 0.35);
+}
+.toast[data-tone="service"] .toast-badge {
+  background: rgba(34, 197, 134, 0.24);
+  color: #9bf5ce;
+}
+
+/* Authentic PlayStation 5 Launch Splash -> Fade to Black -> Reveal GTA 6 */
+.bodka-gta-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: auto;
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  direction: rtl;
+}
+.bodka-gta-curtain.show { opacity: 1; }
+.bodka-gta-curtain::before {
+  content: "";
+  position: absolute;
+  inset: -2%;
+  background: url("/media/bodka-art/gta-hero.png") center/cover no-repeat;
+  filter: brightness(0.46) saturate(1.05);
+  transform: scale(1.0);
+  transition: opacity 0.9s ease, transform 6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bodka-gta-curtain.show::before { transform: scale(1.05); }
+.bodka-gta-curtain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.78) 100%);
+  pointer-events: none;
+}
+.bodka-gta-curtain.to-black::before { opacity: 0; }
+.bodka-gta-curtain.to-black .bgc-content { opacity: 0; transform: scale(0.98); }
+.bodka-gta-curtain.gone { opacity: 0; pointer-events: none; transition: opacity 0.5s ease; }
+
+.bgc-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+.bgc-logo {
+  max-width: 52rem;
+  max-height: 22rem;
+  object-fit: contain;
+  filter: drop-shadow(0 1.4rem 4.2rem rgba(0, 0, 0, 0.85));
+}
+.bgc-bottom {
+  position: absolute;
+  bottom: 7.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.3rem;
+}
+.bgc-label {
+  font-size: 2.05rem;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.78);
+  text-align: center;
+}
+.bgc-bar {
+  width: 24rem;
+  max-width: 52vw;
+  height: 0.32rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+}
+.bgc-bar i {
+  display: block;
+  height: 100%;
+  width: 10%;
+  border-radius: inherit;
+  background: #ffffff;
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bgc-pct {
+  display: none;
+}
+
+/* Exact 1:1 PlayStation 5 Arabic "حدث خطأ." System Error Modal */
+.ps5-err-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2500;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.58);
+  backdrop-filter: blur(16px);
+  opacity: 0;
+  transition: opacity 0.22s ease;
+  direction: rtl;
+}
+.ps5-err-overlay.open { opacity: 1; }
+
+.ps5-err-card {
+  width: min(92rem, 90vw);
+  background: #1f2024;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1.8rem;
+  padding: 4.4rem 5rem 3.6rem;
+  box-shadow: 0 3.2rem 9.6rem rgba(0, 0, 0, 0.75);
+  transform: scale(0.96) translateY(1rem);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  color: #fff;
+}
+.ps5-err-overlay.open .ps5-err-card { transform: none; }
+
+.ps5-err-code {
+  font-size: 2.05rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.65);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 1rem;
+  direction: ltr;
+  text-align: right;
+}
+.ps5-err-title {
+  font-size: 4.2rem;
+  font-weight: 500;
+  line-height: 1.2;
+  margin-bottom: 1.6rem;
+  color: #fff;
+}
+.ps5-err-msg {
+  font-size: 2.3rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.88);
+  margin-bottom: 2rem;
+}
+.ps5-err-app {
+  display: flex;
+  align-items: center;
+  gap: 1.8rem;
+  padding: 1.3rem 1.8rem;
+  border-radius: 1.2rem;
+  background: rgba(255, 255, 255, 0.05);
+  margin-bottom: 1.8rem;
+}
+.ps5-err-app img {
+  width: 6.2rem;
+  height: 6.2rem;
+  border-radius: 0.9rem;
+  object-fit: cover;
+}
+.ps5-err-app-name {
+  font-size: 2.3rem;
+  font-weight: 500;
+  color: #fff;
+}
+.ps5-err-app-badge {
+  display: inline-block;
+  margin-top: 0.35rem;
+  padding: 0.15rem 0.7rem;
+  border-radius: 0.4rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  background: #fff;
+  color: #111;
+}
+.ps5-err-detail {
+  font-size: 1.95rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.58);
+  margin-bottom: 3.2rem;
+}
+.ps5-err-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1.6rem;
+  flex-wrap: wrap;
+}
+.ps5-err-btn {
+  min-width: 19rem;
+  height: 6rem;
+  padding: 0 3.2rem;
+  border-radius: 999px;
+  border: 0;
+  font-size: 2.3rem;
+  font-weight: 500;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  transition: transform 0.18s ease, background 0.18s ease, color 0.12s ease, box-shadow 0.18s ease;
+}
+.ps5-err-btn.primary,
+.ps5-err-btn:focus {
+  background: #fff;
+  color: #111318;
+  box-shadow: 0 0 0 0.3rem rgba(255, 255, 255, 0.32);
+  transform: scale(1.03);
+  outline: none;
+}
+.ps5-err-btn:hover:not(.primary) {
+  background: rgba(255, 255, 255, 0.18);
+}
+.ps5-err-detail.ps5-err-reason {
+  color: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 1.4rem;
+  padding: 1.8rem 2.2rem;
+}
+.ps5-err-detail.ps5-err-reason b {
+  color: #fff;
+  font-weight: 600;
+}
+.ps5-err-btn[data-act="fix"]:disabled {
+  opacity: 0.75;
+  cursor: progress;
+}
+
+/* Hardware Guard compatibility dialog (PS5 native dialog with stacked choices) */
+.bodka-guard-dialog {
+  direction: rtl;
+  text-align: right;
+  width: 92rem;
+}
+.bodka-guard-dialog .dlg-badge {
+  align-self: flex-start;
+  margin-bottom: 1.6rem;
+  padding: 0.4rem 1.4rem;
+  border-radius: 999px;
+  font-size: 1.6rem;
+  font-weight: 600;
+  background: rgba(255, 196, 0, 0.16);
+  color: #ffc83d;
+}
+.bodka-guard-dialog .dlg-btns-stack {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1.2rem;
+  margin-top: 3.6rem;
+}
+.bodka-guard-dialog .dlg-btns-stack .dlg-btn {
+  width: 100%;
+}
+
+/* Native Sony PS5-Style Mods Manager Modal (Options -> المودات) */
+.ps5-mods-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2300;
+  display: grid;
+  place-items: center;
+  background: rgba(8, 10, 14, 0.78);
+  backdrop-filter: blur(18px);
+  opacity: 0;
+  transition: opacity 0.24s ease;
+  direction: rtl;
+}
+.ps5-mods-overlay.open { opacity: 1; }
+
+.ps5-mods-panel {
+  width: min(104rem, 90vw);
+  max-height: 84vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, rgba(32, 35, 44, 0.96) 0%, rgba(19, 21, 27, 0.98) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 2.2rem;
+  box-shadow: 0 3rem 9rem rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+  transform: scale(0.97) translateY(1.2rem);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ps5-mods-overlay.open .ps5-mods-panel { transform: none; }
+
+.pm-head {
+  padding: 3.2rem 3.8rem 2rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.pm-title { font-size: 3.6rem; font-weight: 600; color: #fff; line-height: 1.15; }
+.pm-sub { font-size: 2rem; color: rgba(255, 255, 255, 0.6); margin-top: 0.5rem; }
+.pm-head-btns { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+.pm-pill {
+  padding: 0.9rem 2.2rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 1.95rem;
+  cursor: pointer;
+  transition: background 0.16s, color 0.16s, transform 0.16s;
+}
+.pm-pill:hover, .pm-pill.active { background: #fff; color: #111318; border-color: #fff; transform: scale(1.02); }
+
+.pm-tabs {
+  display: flex;
+  gap: 1rem;
+  padding: 1.6rem 3.8rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  flex-wrap: wrap;
+}
+.pm-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.6rem 3.8rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.pm-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 1.8rem 2.4rem;
+  border-radius: 1.4rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  transition: background 0.16s, border-color 0.16s, box-shadow 0.16s;
+}
+.pm-row:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.22);
+}
+.pm-info { flex: 1; min-width: 0; }
+.pm-name-row { display: flex; align-items: center; gap: 1.1rem; flex-wrap: wrap; }
+.pm-name { font-size: 2.35rem; font-weight: 500; color: #fff; }
+.pm-tag {
+  padding: 0.2rem 1rem;
+  border-radius: 999px;
+  font-size: 1.55rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.12);
+  color: #dbeafe;
+}
+.pm-tag.dll { background: rgba(59, 130, 246, 0.26); color: #93c5fd; }
+.pm-tag.asi { background: rgba(168, 85, 247, 0.28); color: #d8b4fe; }
+.pm-tag.script { background: rgba(34, 197, 94, 0.24); color: #86efac; }
+.pm-tag.stream { background: rgba(245, 158, 11, 0.26); color: #fcd34d; }
+.pm-tag.realism {
+  background: linear-gradient(135deg, rgba(0, 112, 209, 0.52), rgba(56, 189, 248, 0.36));
+  color: #e0f2fe;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+}
+.pm-tag.warn { background: rgba(239, 68, 68, 0.28); color: #fca5a5; }
+.pm-row.featured {
+  background: linear-gradient(135deg, rgba(0, 112, 209, 0.16), rgba(56, 189, 248, 0.06));
+  border-color: rgba(56, 189, 248, 0.35);
+}
+.pm-hotkey {
+  display: inline-block;
+  margin-top: 0.7rem;
+  padding: 0.35rem 1.2rem;
+  border-radius: 999px;
+  font-size: 1.55rem;
+  color: #bae6fd;
+  background: rgba(0, 112, 209, 0.22);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+}
+.pm-desc { font-size: 1.85rem; color: rgba(255, 255, 255, 0.58); margin-top: 0.45rem; }
+.pm-size { font-size: 1.7rem; color: rgba(255, 255, 255, 0.42); margin-inline-start: 1rem; font-variant-numeric: tabular-nums; }
+
+.pm-toggle {
+  position: relative;
+  flex: none;
+  width: 6.2rem;
+  height: 3.4rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  transition: background 0.2s ease;
+}
+.pm-toggle::after {
+  content: "";
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pm-toggle.on { background: #0070d1; box-shadow: 0 0 1.4rem rgba(0, 112, 209, 0.55); }
+.pm-toggle.on::after { transform: translateX(-2.8rem); }
+
+.pm-foot {
+  padding: 1.6rem 3.8rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.85rem;
+  color: rgba(255, 255, 255, 0.56);
+}

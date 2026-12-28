@@ -1,0 +1,42 @@
+name: Publish BODKA PS5 Edition v10.0.1
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-publish:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Build BODKA-PS5-Edition.exe v10.0.1
+        shell: pwsh
+        run: |
+          dotnet publish build-payload/App/BodkaPs5Edition.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o build-out/exe
+          (Get-Item build-out/exe/BODKA-PS5-Edition.exe).Length
+
+      - name: Assemble v10.0.1 ZIP with bundled 4K Ultra Realism mod
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          New-Item -ItemType Directory -Force -Path build-out/dl | Out-Null
+          gh release download v10.0.0 -R ${{ github.repository }} -p 'BODKA-PS5-Edition-10.0.0-win-x64.zip' -p 'BODKA-PS5-Android-10.0.0.apk' -D build-out/dl
+          python build-payload/pack.py
+
+      - name: Publish GitHub Release v10.0.1
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $notes = Get-Content build-payload/release-notes.md -Raw
+          gh release create v10.0.1 build-out/BODKA-PS5-Edition-10.0.1-win-x64.zip build-out/dl/BODKA-PS5-Android-10.0.0.apk -R ${{ github.repository }} --title "BODKA x PlayStation 5 Edition v10.0.1 (إصلاح الأخطاء والتحسينات)" --notes "$notes" --latest
